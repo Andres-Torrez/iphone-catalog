@@ -1,91 +1,232 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>iPhone Catalog (Demo)</title>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Arial;
-            margin: 40px;
-            line-height: 1.4
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-            margin-top: 18px
-        }
-
-        .card {
-            border: 1px solid #e5e7eb;
-            border-radius: 14px;
-            padding: 16px;
-            text-decoration: none;
-            color: inherit
-        }
-
-        .card:hover {
-            border-color: #111827
-        }
-
-        .img {
-            width: 100%;
-            aspect-ratio: 16/10;
-            object-fit: contain;
-            background: #f9fafb;
-            border-radius: 12px
-        }
-
-        .muted {
-            color: #6b7280
-        }
-
-        .price {
-            font-size: 22px;
-            font-weight: 700;
-            margin-top: 6px
-        }
-
-        code {
-            background: #f3f4f6;
-            padding: 2px 6px;
-            border-radius: 8px
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="iPhone Store - La mejor selección de iPhones nuevos y reacondicionados. Compra con garantía y envío gratis.">
+  <meta name="keywords" content="iPhone, Apple, comprar iPhone, iPhone 15, iPhone 16, iPhone 17">
+  <title>iPhone Store | Compra iPhones Nuevos y Reacondicionados</title>
+  <link rel="stylesheet" href="./styles.css">
 </head>
-
 <body>
-    <h1>iPhone Catalog (Demo)</h1>
-    <p class="muted">
-        Sitio de prueba para scraping (sin restricciones). Cada producto incluye:
-        <code>title</code>, <code>price</code>, <code>image</code>.
-    </p>
-
-    <div class="grid">
-        <a class="card" href="./iphone-15.html">
-            <img class="img" src="./images/iphone15.jpg" alt="iPhone 15" />
-            <h2 data-testid="product-title">iPhone 15</h2>
-            <div class="price" data-testid="product-price">799,00 €</div>
-            <div class="muted" data-testid="product-model">iphone_15</div>
-        </a>
-
-        <a class="card" href="./iphone-16.html">
-            <img class="img" src="./images/iphone16.jpg" alt="iPhone 16" />
-            <h2 data-testid="product-title">iPhone 16</h2>
-            <div class="price" data-testid="product-price">899,00 €</div>
-            <div class="muted" data-testid="product-model">iphone_16</div>
-        </a>
-
-        <a class="card" href="./iphone-17.html">
-            <img class="img" src="./images/iphone17.jpg" alt="iPhone 17" />
-            <h2 data-testid="product-title">iPhone 17</h2>
-            <div class="price" data-testid="product-price">999,00 €</div>
-            <div class="muted" data-testid="product-model">iphone_17</div>
-        </a>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="./index.html" class="logo">iPhone<span>Store</span></a>
+      
+      <nav class="nav-desktop">
+        <a href="#productos" class="nav-link">Productos</a>
+        <a href="#beneficios" class="nav-link">Beneficios</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+      
+      <div class="header-actions">
+        <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
-</body>
+  </header>
+  
+  <!-- Mobile Navigation -->
+  <nav class="nav-mobile" aria-hidden="true">
+    <a href="#productos" class="nav-link">Productos</a>
+    <a href="#beneficios" class="nav-link">Beneficios</a>
+    <a href="#contacto" class="nav-link">Contacto</a>
+  </nav>
 
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">Nueva Colección 2025</span>
+      <h1 class="hero-title">El iPhone perfecto<br><span>te espera</span></h1>
+      <p class="hero-subtitle">Descubre nuestra selección de iPhones nuevos y reacondicionados con garantía oficial. Envío gratis en 24-48h.</p>
+      <div class="hero-actions">
+        <a href="#productos" class="btn btn-primary btn-large">Ver catálogo</a>
+        <a href="#beneficios" class="btn btn-outline btn-large">Saber más</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="productos" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Nuestros iPhones</h2>
+        <p class="section-subtitle">Elige el modelo que mejor se adapte a ti. Todos con garantía y envío gratis.</p>
+      </div>
+      
+      <div class="products-grid">
+        <!-- iPhone 15 -->
+        <article class="product-card">
+          <span class="product-badge badge-stock">En stock</span>
+          <div class="product-image-wrap">
+            <img class="product-image" src="./images/iphone15.jpg" alt="iPhone 15" loading="lazy">
+          </div>
+          <div class="product-info">
+            <h3 class="product-name" data-testid="product-title">iPhone 15</h3>
+            <p class="product-model" data-testid="product-model">128GB</p>
+            <div class="product-price" data-testid="product-price">
+              <span class="currency">€</span>799
+            </div>
+            <div class="product-actions">
+              <a href="./iphone-15.html" class="btn btn-primary">Ver detalles</a>
+              <button class="btn btn-secondary" onclick="addToCart('iPhone 15', 799)">Comprar</button>
+            </div>
+          </div>
+        </article>
+        
+        <!-- iPhone 16 -->
+        <article class="product-card">
+          <span class="product-badge badge-new">Nuevo</span>
+          <div class="product-image-wrap">
+            <img class="product-image" src="./images/iphone16.jpg" alt="iPhone 16" loading="lazy">
+          </div>
+          <div class="product-info">
+            <h3 class="product-name" data-testid="product-title">iPhone 16</h3>
+            <p class="product-model" data-testid="product-model">128GB</p>
+            <div class="product-price" data-testid="product-price">
+              <span class="currency">€</span>899
+            </div>
+            <div class="product-actions">
+              <a href="./iphone-16.html" class="btn btn-primary">Ver detalles</a>
+              <button class="btn btn-secondary" onclick="addToCart('iPhone 16', 899)">Comprar</button>
+            </div>
+          </div>
+        </article>
+        
+        <!-- iPhone 17 -->
+        <article class="product-card">
+          <span class="product-badge badge-popular">Popular</span>
+          <div class="product-image-wrap">
+            <img class="product-image" src="./images/iphone17.jpg" alt="iPhone 17" loading="lazy">
+          </div>
+          <div class="product-info">
+            <h3 class="product-name" data-testid="product-title">iPhone 17</h3>
+            <p class="product-model" data-testid="product-model">128GB</p>
+            <div class="product-price" data-testid="product-price">
+              <span class="currency">€</span>999
+            </div>
+            <div class="product-actions">
+              <a href="./iphone-17.html" class="btn btn-primary">Ver detalles</a>
+              <button class="btn btn-secondary" onclick="addToCart('iPhone 17', 999)">Comprar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section id="beneficios" class="section benefits">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">¿Por qué comprar con nosotros?</h2>
+        <p class="section-subtitle">Garantía, confianza y el mejor servicio para tu compra</p>
+      </div>
+      
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon">🛡️</div>
+          <h3 class="benefit-title">Garantía 2 años</h3>
+          <p class="benefit-text">Todos nuestros iPhones incluyen garantía oficial de 2 años. Compra con total tranquilidad.</p>
+        </div>
+        
+        <div class="benefit-item">
+          <div class="benefit-icon">🚚</div>
+          <h3 class="benefit-title">Envío gratis 24-48h</h3>
+          <p class="benefit-text">Envío express gratuito en toda España. Recibe tu iPhone en 24-48 horas laborables.</p>
+        </div>
+        
+        <div class="benefit-item">
+          <div class="benefit-icon">✅</div>
+          <h3 class="benefit-title">100% Originales</h3>
+          <p class="benefit-text">Todos nuestros productos son originales de Apple. Certificados y verificados.</p>
+        </div>
+        
+        <div class="benefit-item">
+          <div class="benefit-icon">💬</div>
+          <h3 class="benefit-title">Soporte experto</h3>
+          <p class="benefit-text">Nuestro equipo de especialistas te ayuda antes, durante y después de tu compra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Section -->
+  <section class="section trust">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Clientes que confían en nosotros</h2>
+        <p class="section-subtitle">Miles de compras satisfechas respaldan nuestra calidad</p>
+      </div>
+      
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-number">10K+</div>
+          <div class="trust-label">Clientes satisfechos</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-number">4.9</div>
+          <div class="trust-label">Valoración media</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-number">24h</div>
+          <div class="trust-label">Envío express</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-number">2 años</div>
+          <div class="trust-label">Garantía oficial</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contacto" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">iPhone<span>Store</span></div>
+          <p class="footer-desc">Tu tienda de confianza para comprar iPhones nuevos y reacondicionados. Garantía oficial, envío gratis y el mejor precio garantizado.</p>
+        </div>
+        
+        <div class="footer-column">
+          <h4 class="footer-title">Productos</h4>
+          <ul class="footer-links">
+            <li><a href="./iphone-15.html">iPhone 15</a></li>
+            <li><a href="./iphone-16.html">iPhone 16</a></li>
+            <li><a href="./iphone-17.html">iPhone 17</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4 class="footer-title">Ayuda</h4>
+          <ul class="footer-links">
+            <li><a href="#">Preguntas frecuentes</a></li>
+            <li><a href="#">Envíos y devoluciones</a></li>
+            <li><a href="#">Garantía</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4 class="footer-title">Contacto</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:ventas@iphone-store.com">ventas@iphone-store.com</a></li>
+            <li><a href="tel:+34900123456">+34 900 123 456</a></li>
+            <li><a href="#">Lunes-Viernes: 9h-18h</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2025 iPhone Store. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
 </html>
